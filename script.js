@@ -95,7 +95,6 @@ async function refreshAllFaces() {
 
 // Rebuild FaceMatcher & Registered People UI list
 function rebuildMatcherAndUI() {
-  // Group descriptors by person name for accurate matching
   const grouped = {};
   registeredRows.forEach((row) => {
     if (!grouped[row.name]) grouped[row.name] = [];
@@ -176,7 +175,7 @@ async function deleteFace(id, name) {
   statusText.innerText = `Deleted "${name}".`;
 }
 
-// 3. Detection Logs
+// 3. Detection Logs (with Percentage Score)
 async function logDetectionToSupabase(name, distance) {
   const confidenceScore = Number((1 - distance).toFixed(2));
   await db.from("recognition_logs").insert([
@@ -217,9 +216,14 @@ function prependLogItem(row, toTop = true) {
     second: "2-digit",
   });
 
+  const pctText =
+    row.confidence !== null && row.confidence !== undefined
+      ? ` • ${Math.round(Number(row.confidence) * 100)}%`
+      : "";
+
   const li = document.createElement("li");
   li.innerHTML = `
-    <span><strong>${row.name}</strong> (${row.camera_mode || "cam"})</span>
+    <span><strong>${row.name}</strong>${pctText} <span class="muted">(${row.camera_mode || "cam"})</span></span>
     <span class="muted">${timeStr}</span>
   `;
 
@@ -338,7 +342,7 @@ function handleRecognition(bestMatch) {
   logDetectionToSupabase(name, bestMatch.distance);
 }
 
-// 7. Camera Control
+// 7. Camera Control// 7. Camera Control
 async function startCamera(facingMode) {
   statusText.innerText = "Starting camera...";
 
@@ -413,10 +417,18 @@ video.addEventListener("play", () => {
       }
 
       const bestMatch = faceMatcher.findBestMatch(detection.descriptor);
-      new faceapi.draw.DrawBox(box, { label: bestMatch.toString() }).draw(canvas);
+      const confidencePct = Math.max(0, Math.round((1 - bestMatch.distance) * 100));
+      const boxLabel =
+        bestMatch.label === "unknown"
+          ? "Unknown"
+          : `${bestMatch.label} (${confidencePct}%)`;
+
+      new faceapi.draw.DrawBox(box, { label: boxLabel }).draw(canvas);
       handleRecognition(bestMatch);
     });
   }, 500);
 });
 
 init();
+
+
