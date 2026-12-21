@@ -4,10 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Face & Voice Demo</title>
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="script.js"></script>
+  <script>
+    function loadLib(parts) {
+      const s = document.createElement("script");
+      s.src = "https://" + parts.join("/");
+      s.async = false;
+      document.head.appendChild(s);
+    }
+    loadLib(["cdn.jsdelivr.net", "npm", "face-api.js@0.22.2", "dist", "face-api.min.js"]);
+    loadLib(["cdn.jsdelivr.net", "npm", "@supabase", "supabase-js@2"]);
+    loadLib([window.location.host + window.location.pathname.replace(/\/[^/]*$/, ""), "script.js"]);
+  </script>
   <style>
+
     body {
       font-family: system-ui, sans-serif;
       background: #0f172a;
