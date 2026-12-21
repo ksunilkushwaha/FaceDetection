@@ -16,7 +16,7 @@ const photoUpload = document.getElementById("photoUpload");
 const peopleList = document.getElementById("peopleList");
 const logList = document.getElementById("logList");
 
-const MODEL_URL = "https://github.io";
+const MODEL_URL = "https://" + ["justadudewhohacks.github.io", "face-api.js", "models"].join("/");
 
 // Stores raw rows: [{ id, name, descriptor: Float32Array }]
 let registeredRows = [];
