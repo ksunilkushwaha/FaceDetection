@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Face & Voice Demo</title>
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+    video, canvas { width: 100%; display: block; }
+    canvas { position: absolute; top: 0; left: 0; }
+    .controls, .card {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .card {
+      background: #1e293b;
+      padding: 14px;
+      border-radius: 12px;
+      box-sizing: border-box;
+    }
+    .list-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .list-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 8px;
+      border-bottom: 1px solid #334155;
+      color: #cbd5e1;
+    }
+    li:last-child { border-bottom: none; }
+    .muted { color: #94a3b8; font-size: 12px; }
+    input[type="text"], select {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: white;
+      font-size: 14px;
+    }
+    button, .file-label {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-green { background: #10b981; }
+    .btn-gray { background: #475569; }
+    .btn-amber { background: #d97706; }
+    .btn-delete {
+      background: #ef4444;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    input[type="file"] { display: none; }
+    #status { margin: 10px 0; color: #94a3b8; text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Live Face & Voice Demo</h2>
+  <p id="status">Loading AI models...</p>
+
+  <div class="video-box">
+    <video id="video" autoplay muted playsinline></video>
+  </div>
+
+  <div class="controls">
+    <button id="startBtn" disabled>Start Camera & Voice</button>
+    <button id="switchCamBtn" class="btn-amber" style="display: none;">Switch Camera (Rear)</button>
+    <button id="syncBtn" class="btn-gray" disabled>Refresh Cloud</button>
+  </div>
+
+  <!-- Greeting Selector -->
+  <div class="card">
+    <select id="greetingSelect">
+      <option value="Namaste {name}">Nepali: "Namaste [Name]"</option>
+      <option value="Hello {name}">English: "Hello [Name]"</option>
+      <option value="Welcome {name}">English: "Welcome [Name]"</option>
+      <option value="custom">Custom Phrase...</option>
+    </select>
+    <input
+      type="text"
+      id="customGreetingInput"
+      placeholder="e.g. Swagat cha {name}"
+      style="display: none;"
+    />
+  </div>
+
+  <!-- Register New Face -->
+  <div class="card">
+    <input type="text" id="personName" placeholder="Enter name (e.g. Aarav)" />
+    <button id="captureBtn" class="btn-green" disabled>Register From Camera</button>
+    <label class="file-label btn-gray">
+      Upload Photo
+      <input type="file" id="photoUpload" accept="image/*" disabled />
+    </label>
+  </div>
+
+  <!-- Registered People List with Delete Buttons -->
+  <div class="card list-card">
+    <h3>Registered People (Cloud)</h3>
+    <ul id="peopleList">
+      <li class="muted">Loading registered people...</li>
+    </ul>
+  </div>
+
+  <!-- Live Cloud Detection Log -->
+  <div class="card list-card">
+    <h3>Recent Cloud Detections</h3>
+    <ul id="logList">
+      <li class="muted">Loading recent detections...</li>
+    </ul>
+  </div>
+</body>
+</html>
