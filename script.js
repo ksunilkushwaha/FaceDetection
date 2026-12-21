@@ -1,6 +1,6 @@
 // PASTE YOUR SUPABASE CREDENTIALS HERE
 const SUPABASE_URL = "https://" + "trvvdosvngpvvecpkdmp.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_elOmmIyeLMJNs40xFVQ8Cw_g2WXPOk-";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRydnZkb3N2bmdwdnZlY3BrZG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NjI0MzgsImV4cCI6MjExMzQzODQzOH0.hb9Z3JCogYYuoejVujlqlIcAm2xIo3npQETq2cRUMPI";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const video = document.getElementById("video");
