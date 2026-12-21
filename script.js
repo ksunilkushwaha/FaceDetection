@@ -1,5 +1,5 @@
 // PASTE YOUR SUPABASE CREDENTIALS HERE
-const SUPABASE_URL = "https://trvvdosvngpvvecpkdmp.supabase.co";
+const SUPABASE_URL = "https://" + "trvvdosvngpvvecpkdmp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_elOmmIyeLMJNs40xFVQ8Cw_g2WXPOk-";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
